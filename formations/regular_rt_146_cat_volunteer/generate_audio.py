@@ -21,7 +21,7 @@ def generate_audio():
         route_definitions = json.load(f)
     
     # Create audio directories
-    base_audio_dir = script_dir / '../../media/audio/regular_r_146_cat'
+    base_audio_dir = script_dir / '../../media/audio/regular_rt_146_cat_volunteer'
     male_dir = base_audio_dir / 'male'
     female_dir = base_audio_dir / 'female'
     male_dir.mkdir(parents=True, exist_ok=True)

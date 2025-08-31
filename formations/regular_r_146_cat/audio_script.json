@@ -18,7 +18,7 @@
     {
       "name": "te_route",
       "text": "Tight end runs a flag route - 12 yards vertical then cut underneath Wide receiver Z.",
-      "duration": 26.75,
+      "duration": 26.73,
       "route_type": "flag"
     },
     {
@@ -58,7 +58,7 @@
     {
       "name": "qb_read_x",
       "text": "Third read: Wide receiver X on corner route.",
-      "duration": 3.46
+      "duration": 3.48
     },
     {
       "name": "qb_read_fb",
