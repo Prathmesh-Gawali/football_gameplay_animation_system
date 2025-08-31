@@ -1,0 +1,96 @@
+{
+  "formation": {
+    "name": "Regular R 146 Cat",
+    "play_name": "HB Dive",
+    "positions": {
+      "qb": {"x": 0, "y": -12.5, "color": "#B85300", "label": "QB"},
+      "rb": {"x": 0, "y": -35, "color": "#B85300", "label": "RB"},
+      "fb": {"x": 0, "y": -22.5, "color": "#B85300", "label": "FB"},
+      "te": {"x": 15, "y": -1.5, "color": "#B85300", "label": "TE"},
+      "wr_x": {"x": -25, "y": -1.5, "color": "#B85300", "label": "WR"},
+      "wr_z": {"x": 25, "y": -3, "color": "#B85300", "label": "WR"},
+      "ol": [
+        {"x": -10, "y": -1.5, "color": "#B85300", "label": "OT"},
+        {"x": -5, "y": -1.5, "color": "#B85300", "label": "OG"},
+        {"x": 0, "y": -1.5, "color": "#B85300", "label": "C"},
+        {"x": 5, "y": -1.5, "color": "#B85300", "label": "OG"},
+        {"x": 10, "y": -1.5, "color": "#B85300", "label": "OT"}
+      ]
+    }
+  },
+  "routes": {
+    "te": {
+      "type": "flag",
+      "path": [
+        {"up": 5},
+        {"up": 5, "right": 1},
+        {"up": 6, "right": 10}
+      ],
+      "color": "#6A0572",
+      "label": "Flag Route"
+    },
+    "wr_z": {
+      "type": "post",
+      "path": [
+        {"up": 5},
+        {"up": 5, "left": 1},
+        {"up": 5.5, "left": 10}
+      ],
+      "color": "#FFE66D",
+      "label": "Post Route"
+    },
+    "wr_x": {
+      "type": "corner",
+      "path": [
+        {"up": 0.66, "right": 1},
+        {"up": 2, "right": 3},
+        {"up": 3},
+        {"up": 5},
+        {"up": 5.2, "left": 3}
+      ],
+      "color": "#FFE66D",
+      "label": "Corner Route"
+    },
+    "fb": {
+      "type": "flat",
+      "path": [
+        {"right": 1, "up": 4},
+        {"right": 5, "up": 5},
+        {"right": 16}
+      ],
+      "color": "#4ECDC4",
+      "label": "Flat Route"
+    },
+    "rb": {
+      "type": "spot",
+      "path": [
+        {"right": 2, "up": 4},
+        {"right": 3, "up": 15},
+        {"right": 3, "down": 1}
+      ],
+      "color": "#4ECDC4",
+      "label": "Spot Route"
+    }
+  },
+  "protection": {
+    "scheme": "146",
+    "assignments": [
+      {"ol_index": 0, "dl_index": 0},
+      {"ol_index": 1, "dl_index": 1},
+      {"ol_index": 2, "dl_index": 2},
+      {"ol_index": 3, "dl_index": 3},
+      {"ol_index": 4, "dl_index": 4}
+    ]
+  },
+  "read_progression": [
+    {"player": "wr_z", "route": "post", "color": "#FFE66D", "label": "First Read"},
+    {"player": "te", "route": "flag", "color": "#6A0572", "label": "Second Read"},
+    {"player": "wr_x", "route": "corner", "color": "#FFE66D", "label": "Third Read"},
+    {"player": "fb", "route": "flat", "color": "#4ECDC4", "label": "Checkdown 1"},
+    {"player": "rb", "route": "spot", "color": "#4ECDC4", "label": "Checkdown 2"}
+  ],
+  "passing_options": {
+    "primary": ["wr_z", "te", "wr_x"],
+    "checkdowns": ["fb", "rb"]
+  }
+}

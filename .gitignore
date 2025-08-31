@@ -1,0 +1,39 @@
+# Virtual environments (your screenshot shows a venv folder named 'manimations' and also .venv)
+manimations/
+.venv/
+venv/
+ENV/
+env/
+
+# Python caches and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Manim output (videos, partial movie files). Keeps audio and small assets if you want – adjust if needed.
+**/media/texts/
+**/media/texts/**
+**/partial_movie_files/
+**/partial_movie_files/**
+# If you want to keep whole media/videos but only exclude partials, comment out the previous line and use:
+# **/partial_movie_files/
+
+# Large generated audio/video you don't want in git
+
+# Python packaging/build artifacts
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Logs
+*.log

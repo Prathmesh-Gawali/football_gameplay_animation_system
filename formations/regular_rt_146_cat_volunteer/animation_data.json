@@ -1,0 +1,95 @@
+{
+  "formation": {
+    "name": "Regular RT 146 Cat Volunteer",
+    "play_name": "Volunteer",
+    "positions": {
+      "qb": {"x": 0, "y": -17.5, "color": "#B85300", "label": "QB"},
+      "rb": {"x": 10, "y": -17.5, "color": "#B85300", "label": "RB"},
+      "fb": {"x": -10, "y": -17.5, "color": "#B85300", "label": "FB"},
+      "te": {"x": 15, "y": -1.5, "color": "#B85300", "label": "TE"},
+      "wr_x": {"x": -28, "y": -1.5, "color": "#B85300", "label": "WR X"},
+      "wr_z": {"x": 25, "y": -4, "color": "#B85300", "label": "WR Z"},
+      "ol": [
+        {"x": -10, "y": -1.5, "color": "#B85300", "label": "LT"},
+        {"x": -5, "y": -1.5, "color": "#B85300", "label": "LG"},
+        {"x": 0, "y": -1.5, "color": "#B85300", "label": "C"},
+        {"x": 5, "y": -1.5, "color": "#B85300", "label": "RG"},
+        {"x": 10, "y": -1.5, "color": "#B85300", "label": "RT"}
+      ]
+    }
+  },
+  "routes": {
+    "te": {
+      "type": "flag",
+      "path": [
+        {"up": 5},
+        {"up": 5, "right": 1},
+        {"up": 6, "right": 10}
+      ],
+      "color": "#6A0572",
+      "label": "Flag Route (12 yds)"
+    },
+    "wr_z": {
+      "type": "post",
+      "path": [
+        {"up": 5},
+        {"up": 5, "left": 1},
+        {"up": 5.5, "left": 10}
+      ],
+      "color": "#FFE66D",
+      "label": "Post Route (9 steps)"
+    },
+    "wr_x": {
+      "type": "volunteer",
+      "path": [
+        {"up": 5},
+        {"up": 8},
+        {"right": 22}
+      ],
+      "color": "#FF6B6B",
+      "label": "Volunteer Route (14 yds)"
+    },
+    "fb": {
+      "type": "spot",
+      "path": [
+        {"right": 4, "up": 1},
+        {"right": 8, "up": 5},
+        {"up": 7.5},
+        {"right": 7, "down": 1.5}
+      ],
+      "color": "#4ECDC4",
+      "label": "Spot Route (4-5 yds)"
+    },
+    "rb": {
+      "type": "flat",
+      "path": [
+        {"right": 1, "up": 4},
+        {"right": 4, "up": 8},
+        {"right": 14}
+      ],
+      "color": "#45B7D1",
+      "label": "Flat Route (2-3 yds)"
+    }
+  },
+  "protection": {
+    "scheme": "146",
+    "assignments": [
+      {"ol_index": 0, "dl_index": 0},
+      {"ol_index": 1, "dl_index": 1},
+      {"ol_index": 2, "dl_index": 2},
+      {"ol_index": 3, "dl_index": 3},
+      {"ol_index": 4, "dl_index": 4}
+    ]
+  },
+  "read_progression": [
+    {"player": "wr_z", "route": "post", "color": "#FFE66D", "label": "First Read"},
+    {"player": "te", "route": "flag", "color": "#6A0572", "label": "Second Read"},
+    {"player": "wr_x", "route": "volunteer", "color": "#FF6B6B", "label": "Third Read"},
+    {"player": "fb", "route": "spot", "color": "#4ECDC4", "label": "Checkdown 1"},
+    {"player": "rb", "route": "flat", "color": "#45B7D1", "label": "Checkdown 2"}
+  ],
+  "passing_options": {
+    "primary": ["wr_z", "te", "wr_x"],
+    "checkdowns": ["fb", "rb"]
+  }
+}
