@@ -1,0 +1,89 @@
+{
+  "segments": [
+    {
+      "name": "formation_intro",
+      "text": "The offense lines up in the Regular YAC to R Y 146 Cat formation. This is a passing play with two wide receivers, one tight end, one running back, and one full back. The formation strength is to the right, with Wide receiver Z on the right on the line and Wide receiver X on the left on the line. The tight end starts off the line on the left and will motion across to the right side. The quarterback is in shotgun with the running back to his right and the full back to his left.",
+      "duration": 32.04
+    },
+    {
+      "name": "motion",
+      "text": "Tight end executes YAC motion, moving from the left side across the formation to set outside the right tackle off the line of scrimmage.",
+      "duration": 9.32
+    },
+    {
+      "name": "snap",
+      "text": "The center snaps the ball to the quarterback.",
+      "duration": 2.9
+    },
+    {
+      "name": "protection",
+      "text": "The offensive line executes the 146 protection scheme. Each lineman blocks their assigned defender to create a pocket for the quarterback.",
+      "duration": 10.15
+    },
+    {
+      "name": "te_route",
+      "text": "Tight end runs a flag route - after motion and set, runs 12 yards vertical then cuts at an angle underneath Wide receiver Z's post route.",
+      "duration": 30.51,
+      "route_type": "flag"
+    },
+    {
+      "name": "wr_z_route",
+      "text": "Wide receiver Z runs a post route - 9 steps vertical then cuts off the right foot toward the goal post.",
+      "duration": 35.56,
+      "route_type": "post"
+    },
+    {
+      "name": "wr_x_route",
+      "text": "Wide receiver X runs a corner route - 45 degree angle for 4 steps, plants right foot, runs 6 steps vertical, then cuts off right foot at an angle based on defender leverage.",
+      "duration": 74.69,
+      "route_type": "corner"
+    },
+    {
+      "name": "fb_route",
+      "text": "Fullback runs a spot route: chip the MIKE linebacker if blitzing, then run 4-5 yards and cut sharply toward the right tackle.",
+      "duration": 9.24,
+      "route_type": "spot"
+    },
+    {
+      "name": "rb_route",
+      "text": "Running back runs a flat route: chip the SAM linebacker if blitzing, then release to the right flat at 2-3 yards depth.",
+      "duration": 19.5,
+      "route_type": "flat"
+    },
+    {
+      "name": "qb_read_z",
+      "text": "First read: Wide receiver Z on post route.",
+      "duration": 3.5
+    },
+    {
+      "name": "qb_read_te",
+      "text": "Second read: Tight end on flag route.",
+      "duration": 3.01
+    },
+    {
+      "name": "qb_read_x",
+      "text": "Third read: Wide receiver X on corner route.",
+      "duration": 3.48
+    },
+    {
+      "name": "qb_read_fb",
+      "text": "Checkdown 1: Fullback on spot route.",
+      "duration": 2.99
+    },
+    {
+      "name": "qb_read_rb",
+      "text": "Checkdown 2: Running back in flat.",
+      "duration": 2.86
+    },
+    {
+      "name": "passing_primary",
+      "text": "Passing options: Primary targets are Wide receiver Z on post, Wide receiver X on corner, and tight end on flag route.",
+      "duration": 9.05
+    },
+    {
+      "name": "passing_checkdowns",
+      "text": "Checkdown options are fullback on spot and running back in flat.",
+      "duration": 4.01
+    }
+  ]
+}

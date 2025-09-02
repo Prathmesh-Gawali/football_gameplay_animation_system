@@ -3,6 +3,82 @@ import json
 import os
 import numpy as np
 import time
+import cv2  # Required for VideoMobject
+from PIL import Image, ImageOps  # Required for image operations
+from dataclasses import dataclass
+
+# Custom VideoMobject class for embedding videos - FIXED VERSION
+@dataclass
+class VideoStatus:
+    time: float = 0
+    videoObject: cv2.VideoCapture = None
+    
+    def __deepcopy__(self, memo):
+        return self
+
+class VideoMobject(ImageMobject):
+    def __init__(self, filename=None, imageops=None, speed=1.0, loop=False, **kwargs):
+        self.filename = filename
+        self.imageops = imageops
+        self.speed = speed
+        self.loop = loop
+        self.status = VideoStatus()
+        
+        # Initialize with a placeholder image first to satisfy ImageMobject requirements
+        placeholder_array = np.zeros((100, 100, 4), dtype=np.uint8)
+        placeholder_array[:, :, 3] = 255  # Fully opaque
+        super().__init__(placeholder_array, **kwargs)
+        
+        # Initialize video capture
+        self.status.videoObject = cv2.VideoCapture(filename)
+        if not self.status.videoObject.isOpened():
+            print(f"Error: Could not open video file {filename}")
+            return
+            
+        # Read first frame to initialize the image
+        self.status.videoObject.set(cv2.CAP_PROP_POS_FRAMES, 0)
+        ret, frame = self.status.videoObject.read()
+        
+        if ret:
+            frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            img = Image.fromarray(frame)
+            if imageops is not None:
+                img = imageops(img)
+            
+            # Convert to RGBA if needed
+            if img.mode != 'RGBA':
+                img = img.convert('RGBA')
+            
+            # Update the pixel array with the actual video frame
+            self.pixel_array = np.array(img)
+            self.add_updater(self.videoUpdater)
+        else:
+            print(f"Error: Could not read first frame from video file {filename}")
+
+    def videoUpdater(self, mobj, dt):
+        if dt == 0:
+            return
+        status = self.status
+        status.time += 1000 * dt * mobj.speed
+        self.status.videoObject.set(cv2.CAP_PROP_POS_MSEC, status.time)
+        ret, frame = self.status.videoObject.read()
+        
+        if not ret and self.loop:
+            status.time = 0
+            self.status.videoObject.set(cv2.CAP_PROP_POS_MSEC, status.time)
+            ret, frame = self.status.videoObject.read()
+            
+        if ret:
+            frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            img = Image.fromarray(frame)
+            if mobj.imageops is not None:
+                img = mobj.imageops(img)
+            
+            # Convert to RGBA if needed
+            if img.mode != 'RGBA':
+                img = img.convert('RGBA')
+            
+            mobj.pixel_array = np.array(img)
 
 class Regular_rt_146_cat_volunteer(Scene):
     def __init__(self, **kwargs):
@@ -70,7 +146,7 @@ class Regular_rt_146_cat_volunteer(Scene):
         # Correct audio path based on your folder structure
         audio_path = os.path.join(
             os.path.dirname(__file__), 
-            '..', '..', 'media', 'audio', 'regular_r_146_cat', 'male',
+            '..', '..', 'media', 'audio', 'regular_rt_146_cat_volunteer', 'male',
             f"{segment_name}.mp3"
         )
         audio_path = os.path.normpath(audio_path)
@@ -428,8 +504,48 @@ class Regular_rt_146_cat_volunteer(Scene):
         
         elapsed = time.time() - start_time
         remaining = max(0, audio_duration - elapsed - 3)
+        
+        # Play route video if available
         if remaining > 0:
-            self.wait(remaining)
+            route_type = route_data["type"]
+            video_path = os.path.join(
+                os.path.dirname(__file__), 
+                '..', '..', 'media', 'videos', 'route_animator', '480p15',
+                f"{route_type}.mp4"
+            )
+            video_path = os.path.normpath(video_path)
+            
+            if os.path.exists(video_path):
+                # Use VideoMobject to embed the video
+# Use VideoMobject to embed the video
+                try:
+                    route_video = VideoMobject(
+                        filename=video_path,
+                        speed=1.0,
+                        loop=True if remaining > 10 else False  # Loop if remaining time is long
+                    )
+                    
+                    # Set custom width and height
+                    route_video.set_width(12)  # Set your desired width here
+                    route_video.set_height(6)  # Set your desired height here
+                    
+                    # Position in top right corner
+                    route_video.to_corner(DOWN+RIGHT, buff=1)
+                    
+                    self.add(route_video)
+                    self.wait(remaining)
+                    self.remove(route_video)
+                except Exception as e:
+                    print(f"Error loading video: {e}")
+                    # Fallback to waiting if video fails
+                    self.wait(remaining)
+            else:
+                print(f"Video file not found: {video_path}")
+                # If no video, just wait the remaining time
+                self.wait(remaining)
+        else:
+            # If no time remaining, just finish
+            pass
         
         self.play(FadeOut(path), FadeOut(route_label), run_time=0.5)
 

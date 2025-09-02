@@ -62,7 +62,7 @@
       "label": "Flat Route"
     },
     "rb": {
-      "type": "spot",
+      "type": "spot_rb",
       "path": [
         {"right": 2, "up": 4},
         {"right": 3, "up": 15},

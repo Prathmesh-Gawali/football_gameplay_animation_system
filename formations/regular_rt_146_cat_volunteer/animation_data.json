@@ -50,7 +50,7 @@
       "label": "Volunteer Route (14 yds)"
     },
     "fb": {
-      "type": "spot",
+      "type": "spot_rb",
       "path": [
         {"right": 4, "up": 1},
         {"right": 8, "up": 5},
